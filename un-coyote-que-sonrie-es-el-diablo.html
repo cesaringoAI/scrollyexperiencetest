@@ -1,0 +1,1559 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Un coyote que sonríe es el diablo — César Gaytán</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,700;0,9..144,900;1,9..144,300;1,9..144,400;1,9..144,700;1,9..144,900&family=JetBrains+Mono:wght@300;400;700&family=Bebas+Neue&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bone:#ede2c8;
+  --bone-dim:#c9b896;
+  --sand:#d4a574;
+  --terra:#c4501e;
+  --rust:#8b3214;
+  --blood:#5c1208;
+  --ember:#e84a1a;
+  --gold:#d4a020;
+  --night:#0e0805;
+  --ink:#1a0e07;
+  --paper:#1c130b;
+  --paper-light:#241810;
+  --red-pure:#d62820;
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+
+html{scroll-behavior:smooth}
+
+body{
+  background:var(--night);
+  color:var(--bone);
+  font-family:'Fraunces',serif;
+  font-weight:400;
+  font-size:18px;
+  line-height:1.75;
+  overflow-x:hidden;
+}
+
+/* ─── Texture overlays ─── */
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:1000;
+  opacity:.12;
+  mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Halftone pattern overlay */
+body::after{
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:999;
+  opacity:.04;
+  background-image:radial-gradient(circle, var(--bone) 1px, transparent 1.5px);
+  background-size:4px 4px;
+}
+
+/* Progress bar */
+.progress{
+  position:fixed;
+  top:0;left:0;
+  height:3px;
+  background:linear-gradient(90deg,var(--ember) 0%,var(--red-pure) 50%,var(--blood) 100%);
+  z-index:9999;
+  width:0%;
+  transition:width .1s linear;
+  box-shadow:0 0 18px var(--ember);
+}
+
+/* Vignette */
+.vignette{
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:998;
+  background:radial-gradient(ellipse at center, transparent 30%, rgba(0,0,0,.5) 100%);
+}
+
+/* ─────────────────── HERO ─────────────────── */
+.hero{
+  position:relative;
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  padding:6vw 5vw;
+  overflow:hidden;
+  background:
+    linear-gradient(180deg,
+      #2a1410 0%,
+      #4a1808 25%,
+      #8a2810 50%,
+      #c44818 70%,
+      #e85a20 85%,
+      #2a0e05 100%);
+}
+
+/* Sun in the hero */
+.hero-sun{
+  position:absolute;
+  top:18%;
+  left:50%;
+  transform:translateX(-50%);
+  width:min(45vw,500px);
+  aspect-ratio:1;
+  border-radius:50%;
+  background:
+    radial-gradient(circle at center,
+      #fff4d6 0%,
+      #ffcd6a 15%,
+      #e8801f 35%,
+      #c44818 55%,
+      transparent 70%);
+  filter:blur(1px);
+  z-index:2;
+  animation:sun-throb 6s ease-in-out infinite;
+}
+
+.hero-sun::after{
+  content:"";
+  position:absolute;
+  inset:-30%;
+  border-radius:50%;
+  background:radial-gradient(circle, rgba(255,180,80,.3), transparent 60%);
+  filter:blur(20px);
+}
+
+@keyframes sun-throb{
+  0%,100%{transform:translateX(-50%) scale(1);opacity:.95}
+  50%{transform:translateX(-50%) scale(1.03);opacity:1}
+}
+
+/* Mesas (rock formations) */
+.mesas{
+  position:absolute;
+  bottom:15vh;
+  left:0;
+  right:0;
+  width:100%;
+  height:30vh;
+  z-index:3;
+  pointer-events:none;
+}
+
+/* Truck silhouette */
+.hero-truck{
+  position:absolute;
+  bottom:8vh;
+  left:50%;
+  transform:translateX(-50%);
+  width:min(80vw,700px);
+  z-index:4;
+  opacity:.9;
+  filter:drop-shadow(0 30px 40px rgba(0,0,0,.6));
+}
+
+/* Cactus */
+.hero-cactus{
+  position:absolute;
+  bottom:12vh;
+  z-index:3;
+  height:25vh;
+  filter:drop-shadow(0 5px 10px rgba(0,0,0,.5));
+}
+.hero-cactus.left{left:5%}
+.hero-cactus.right{right:7%;height:20vh;bottom:14vh}
+
+.hero-content{
+  position:relative;
+  z-index:6;
+  text-align:center;
+  max-width:1200px;
+  margin-top:-15vh;
+}
+
+.kicker{
+  font-family:'JetBrains Mono',monospace;
+  font-size:.7rem;
+  letter-spacing:.6em;
+  color:var(--bone);
+  text-transform:uppercase;
+  margin-bottom:2.5rem;
+  opacity:0;
+  animation:fadeIn 1.2s ease .3s forwards;
+  text-shadow:0 2px 12px rgba(0,0,0,.8);
+}
+
+.kicker span{
+  display:inline-block;
+  padding:.4rem 1.2rem;
+  border:1px solid var(--bone);
+  background:rgba(14,8,5,.4);
+  backdrop-filter:blur(4px);
+}
+
+.hero-title{
+  font-family:'Fraunces',serif;
+  font-weight:900;
+  font-style:italic;
+  font-size:clamp(2.8rem, 10vw, 9.5rem);
+  line-height:.92;
+  letter-spacing:-.045em;
+  color:var(--bone);
+  text-shadow:
+    0 4px 30px rgba(0,0,0,.8),
+    0 8px 80px rgba(217,78,31,.4);
+  margin-bottom:2rem;
+}
+
+.hero-title .line{
+  display:block;
+  opacity:0;
+  transform:translateY(50px);
+  animation:fadeUp 1.4s cubic-bezier(.2,.7,.2,1) forwards;
+}
+.hero-title .line:nth-child(1){animation-delay:.6s}
+.hero-title .line:nth-child(2){animation-delay:.95s;color:#ffd28a;font-style:normal;font-weight:700;text-shadow:0 0 40px rgba(255,180,80,.6),0 4px 30px rgba(0,0,0,.8)}
+.hero-title .line:nth-child(3){animation-delay:1.3s}
+.hero-title .line:nth-child(4){animation-delay:1.65s;font-style:italic;color:#1a0a04;font-weight:900;text-shadow:0 0 60px var(--ember),2px 2px 0 var(--bone)}
+
+.hero-meta{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:2.5rem;
+  margin-top:3.5rem;
+  flex-wrap:wrap;
+  opacity:0;
+  animation:fadeUp 1s ease 2.2s forwards;
+}
+
+.author{
+  font-family:'JetBrains Mono',monospace;
+  font-size:.85rem;
+  letter-spacing:.35em;
+  text-transform:uppercase;
+  color:var(--bone);
+  text-shadow:0 2px 8px rgba(0,0,0,.7);
+}
+
+.divider{
+  width:50px;
+  height:1px;
+  background:var(--bone);
+  opacity:.6;
+}
+
+.scroll-cue{
+  position:absolute;
+  bottom:2.5rem;
+  left:50%;
+  transform:translateX(-50%);
+  font-family:'JetBrains Mono',monospace;
+  font-size:.65rem;
+  letter-spacing:.5em;
+  color:var(--bone);
+  text-transform:uppercase;
+  opacity:0;
+  animation:fadeUp 1s ease 2.7s forwards, bounce 2s ease-in-out 3.7s infinite;
+  z-index:10;
+  text-shadow:0 2px 8px rgba(0,0,0,.8);
+}
+
+.scroll-cue::after{
+  content:"";
+  display:block;
+  width:1px;
+  height:35px;
+  background:linear-gradient(180deg,var(--bone),transparent);
+  margin:1rem auto 0;
+}
+
+@keyframes fadeUp{
+  to{opacity:1;transform:translateY(0)}
+}
+@keyframes fadeIn{
+  to{opacity:1}
+}
+@keyframes bounce{
+  0%,100%{transform:translateX(-50%) translateY(0)}
+  50%{transform:translateX(-50%) translateY(8px)}
+}
+
+/* Heat haze effect on hero */
+.heat{
+  position:absolute;
+  inset:0;
+  background:linear-gradient(180deg,
+    transparent 60%,
+    rgba(255,180,80,.05) 70%,
+    rgba(255,200,100,.08) 80%,
+    transparent 90%);
+  filter:blur(2px);
+  z-index:3;
+  animation:shimmer 4s ease-in-out infinite;
+}
+
+@keyframes shimmer{
+  0%,100%{opacity:.5;transform:scaleY(1)}
+  50%{opacity:.8;transform:scaleY(1.05)}
+}
+
+/* ─────────────────── STORY ─────────────────── */
+.story{
+  position:relative;
+  background:var(--paper);
+  padding:14vh 5vw 0;
+  background-image:
+    radial-gradient(ellipse at top, rgba(196,72,24,.08), transparent 60%),
+    radial-gradient(ellipse at bottom, rgba(92,18,8,.1), transparent 60%);
+}
+
+/* Paper texture on story */
+.story::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  opacity:.03;
+  background-image:
+    repeating-linear-gradient(90deg, transparent 0 80px, rgba(237,226,200,.4) 80px 81px),
+    repeating-linear-gradient(0deg, transparent 0 80px, rgba(237,226,200,.4) 80px 81px);
+}
+
+.act-marker{
+  position:relative;
+  text-align:center;
+  padding:8vh 0 4vh;
+  max-width:1200px;
+  margin:0 auto;
+}
+
+.act-num{
+  display:inline-block;
+  font-family:'Bebas Neue',sans-serif;
+  font-size:5rem;
+  line-height:1;
+  color:var(--ember);
+  letter-spacing:.05em;
+  position:relative;
+  text-shadow:3px 3px 0 var(--ink);
+}
+
+.act-num::before,
+.act-num::after{
+  content:"";
+  position:absolute;
+  top:50%;
+  width:15vw;
+  max-width:140px;
+  height:2px;
+  background:linear-gradient(90deg,transparent,var(--ember));
+}
+.act-num::before{right:calc(100% + 30px);background:linear-gradient(90deg,transparent,var(--ember))}
+.act-num::after{left:calc(100% + 30px);background:linear-gradient(90deg,var(--ember),transparent)}
+
+.act-title{
+  display:block;
+  font-family:'Fraunces',serif;
+  font-style:italic;
+  font-weight:300;
+  font-size:clamp(1.4rem,3vw,2.4rem);
+  color:var(--bone-dim);
+  letter-spacing:-.01em;
+  margin-top:.8rem;
+}
+
+.act-quote{
+  display:block;
+  max-width:600px;
+  margin:1.5rem auto 0;
+  font-family:'JetBrains Mono',monospace;
+  font-size:.7rem;
+  letter-spacing:.3em;
+  text-transform:uppercase;
+  color:var(--sand);
+  opacity:.7;
+}
+
+.passage{
+  max-width:680px;
+  margin:0 auto;
+  padding:4vh 0;
+  position:relative;
+}
+
+.passage p{
+  margin-bottom:1.5rem;
+  text-wrap:pretty;
+  hyphens:auto;
+  color:var(--bone);
+}
+
+.passage p:first-of-type::first-letter{
+  font-family:'Fraunces',serif;
+  font-weight:900;
+  font-style:italic;
+  font-size:5.5rem;
+  float:left;
+  line-height:.85;
+  padding:.4rem .8rem .2rem 0;
+  color:var(--ember);
+  text-shadow:0 2px 20px rgba(232,74,26,.4);
+}
+
+.passage p.dialog{
+  font-style:italic;
+  color:var(--sand);
+  padding-left:1.4rem;
+  border-left:2px solid var(--rust);
+  margin-left:.5rem;
+  font-size:1.02em;
+}
+
+.tension{
+  color:var(--ember);
+  font-weight:700;
+  font-style:normal;
+}
+
+.heavy{
+  font-weight:700;
+  color:var(--bone);
+  font-style:italic;
+}
+
+/* ─── Visual Interludes ─── */
+.interlude{
+  position:relative;
+  margin:8vh -5vw;
+  min-height:70vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+}
+
+/* Full bleed scenes */
+.scene{
+  position:relative;
+  margin:6vh -5vw;
+  width:calc(100% + 10vw);
+  aspect-ratio:16/10;
+  overflow:hidden;
+  background:var(--night);
+}
+
+.scene-svg{
+  width:100%;
+  height:100%;
+  display:block;
+}
+
+.scene-caption{
+  position:absolute;
+  bottom:5%;
+  left:50%;
+  transform:translateX(-50%);
+  font-family:'Fraunces',serif;
+  font-style:italic;
+  font-size:clamp(1.1rem,2.5vw,1.8rem);
+  color:var(--bone);
+  text-align:center;
+  max-width:80%;
+  text-shadow:0 2px 20px rgba(0,0,0,.9), 0 4px 40px rgba(0,0,0,.7);
+  letter-spacing:.01em;
+  z-index:5;
+}
+
+.interlude-quote{
+  font-family:'Fraunces',serif;
+  font-style:italic;
+  font-weight:300;
+  font-size:clamp(1.6rem,3.8vw,3rem);
+  line-height:1.25;
+  text-align:center;
+  max-width:900px;
+  padding:0 5vw;
+  color:var(--bone);
+  z-index:5;
+  position:relative;
+  letter-spacing:-.005em;
+}
+
+.interlude-quote .em{color:var(--ember);font-weight:700;font-style:normal}
+
+.interlude-quote::before{
+  content:"";
+  display:block;
+  width:60px;
+  height:2px;
+  background:var(--ember);
+  margin:0 auto 2rem;
+}
+
+/* Interlude scene: blood / duotone */
+.interlude.duotone{
+  background:linear-gradient(180deg, #d62820 0%, #8b1810 50%, #2a0a04 100%);
+}
+.interlude.duotone .duotone-fig{
+  position:absolute;
+  inset:0;
+  z-index:2;
+  opacity:.85;
+  mix-blend-mode:multiply;
+}
+
+/* Symbol dividers */
+.symbol-divider{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:1.5rem;
+  margin:5vh auto;
+  max-width:300px;
+}
+
+.symbol-divider .line-thin{
+  flex:1;
+  height:1px;
+  background:linear-gradient(90deg,transparent,var(--rust),transparent);
+}
+
+.symbol-divider .glyph{
+  font-family:'Fraunces',serif;
+  color:var(--ember);
+  font-size:1.4rem;
+  font-style:italic;
+}
+
+/* Pull quote inside passage */
+.pullquote{
+  margin:4vh -2rem;
+  padding:3rem 2rem;
+  font-family:'Fraunces',serif;
+  font-style:italic;
+  font-weight:300;
+  font-size:clamp(1.4rem,2.5vw,2rem);
+  line-height:1.3;
+  color:var(--bone);
+  text-align:center;
+  border-top:1px solid var(--rust);
+  border-bottom:1px solid var(--rust);
+  position:relative;
+}
+
+.pullquote::before{
+  content:"❝";
+  position:absolute;
+  top:-.5rem;
+  left:50%;
+  transform:translateX(-50%);
+  background:var(--paper);
+  padding:0 1rem;
+  color:var(--ember);
+  font-size:2rem;
+  font-style:normal;
+  line-height:1;
+}
+
+/* ─────────────────── ENDING ─────────────────── */
+.ending{
+  position:relative;
+  min-height:100vh;
+  background:
+    radial-gradient(ellipse at 50% 30%, rgba(232,74,26,.15), transparent 60%),
+    linear-gradient(180deg, #14100c 0%, #1a0a04 60%, #0a0807 100%);
+  padding:15vh 5vw;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  overflow:hidden;
+}
+
+.ending-svg-container{
+  position:absolute;
+  inset:0;
+  opacity:.35;
+  z-index:1;
+  pointer-events:none;
+}
+
+.ending-content{
+  position:relative;
+  z-index:5;
+}
+
+.ending-quote{
+  font-family:'Fraunces',serif;
+  font-style:italic;
+  font-weight:300;
+  font-size:clamp(2rem,5vw,4.2rem);
+  line-height:1.15;
+  max-width:1000px;
+  color:var(--bone);
+  margin-bottom:6vh;
+  letter-spacing:-.02em;
+}
+
+.ending-quote .red{color:var(--ember);font-weight:700;font-style:normal}
+
+.colophon{
+  font-family:'JetBrains Mono',monospace;
+  font-size:.7rem;
+  letter-spacing:.4em;
+  text-transform:uppercase;
+  color:var(--sand);
+  border-top:1px solid var(--rust);
+  padding-top:2rem;
+  margin-top:4rem;
+  max-width:500px;
+}
+
+.colophon .author-name{
+  font-family:'Fraunces',serif;
+  font-style:italic;
+  font-size:1.5rem;
+  font-weight:300;
+  letter-spacing:.05em;
+  text-transform:none;
+  color:var(--ember);
+  display:block;
+  margin-bottom:.5rem;
+}
+
+/* Reveal */
+.reveal{
+  opacity:0;
+  transform:translateY(40px);
+  transition:opacity 1.2s ease, transform 1.2s ease;
+}
+.reveal.in{opacity:1;transform:translateY(0)}
+
+/* SVG animation classes */
+.scene-svg .anim-fade{
+  opacity:0;
+  transition:opacity 1.5s ease;
+}
+.scene-svg.in .anim-fade{opacity:1}
+
+.scene-svg .anim-rise{
+  transform:translateY(40px);
+  opacity:0;
+  transition:opacity 1.2s ease, transform 1.2s cubic-bezier(.2,.7,.2,1);
+}
+.scene-svg.in .anim-rise{opacity:1;transform:translateY(0)}
+
+/* Smoke animation for ending */
+@keyframes smoke-rise{
+  0%{transform:translateY(0) scale(1);opacity:.6}
+  100%{transform:translateY(-40px) scale(1.3);opacity:0}
+}
+
+.smoke-particle{
+  position:absolute;
+  bottom:20%;
+  left:60%;
+  width:30px;
+  height:30px;
+  background:radial-gradient(circle, rgba(237,226,200,.3) 0%, transparent 70%);
+  border-radius:50%;
+  filter:blur(8px);
+  animation:smoke-rise 4s ease-out infinite;
+}
+
+/* Bullet impacts */
+.bullets-overlay{
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  z-index:3;
+}
+
+.bullet-hole{
+  position:absolute;
+  width:60px;
+  height:60px;
+  opacity:0;
+  animation:bullet-impact .5s cubic-bezier(.5,0,.2,1) forwards;
+}
+
+@keyframes bullet-impact{
+  0%{opacity:0;transform:scale(0) rotate(0deg)}
+  60%{opacity:1;transform:scale(1.2) rotate(15deg)}
+  100%{opacity:1;transform:scale(1) rotate(0deg)}
+}
+
+/* Pulse for the tension scene */
+@keyframes pulse-red{
+  0%,100%{filter:brightness(1)}
+  50%{filter:brightness(1.15)}
+}
+
+/* Mobile */
+@media (max-width:768px){
+  body{font-size:17px;line-height:1.7}
+  .hero-title{font-size:13vw;line-height:.95}
+  .passage{padding:3vh 0}
+  .passage p:first-of-type::first-letter{font-size:4rem}
+  .interlude{min-height:55vh;margin:5vh -5vw}
+  .interlude-quote{font-size:1.3rem;padding:0 7vw}
+  .scene-caption{font-size:1rem;bottom:7%}
+  .hero-meta{flex-direction:column;gap:1rem}
+  .divider{width:40px}
+  .hero-cactus{display:none}
+  .act-num{font-size:3.5rem}
+  .act-num::before,.act-num::after{width:10vw}
+  .pullquote{margin:3vh 0;padding:2rem 1rem;font-size:1.2rem}
+}
+
+@media (max-width:480px){
+  .hero-content{margin-top:-10vh}
+}
+
+::selection{background:var(--ember);color:var(--night)}
+
+::-webkit-scrollbar{width:8px}
+::-webkit-scrollbar-track{background:var(--night)}
+::-webkit-scrollbar-thumb{background:var(--rust);border-radius:4px}
+::-webkit-scrollbar-thumb:hover{background:var(--ember)}
+</style>
+</head>
+<body>
+
+<div class="progress" id="progress"></div>
+<div class="vignette"></div>
+
+<!-- ═══════════════════ HERO ═══════════════════ -->
+<section class="hero">
+
+  <!-- Heat haze -->
+  <div class="heat"></div>
+
+  <!-- The Sun -->
+  <div class="hero-sun"></div>
+
+  <!-- Mesas / Rock formations silhouette (inspired by img 1, 6, 10) -->
+  <svg class="mesas" viewBox="0 0 1600 300" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <!-- Far mountains layer -->
+    <path d="M0 200 L100 180 L180 150 L260 170 L340 140 L420 165 L500 130 L600 155 L700 145 L800 120 L900 140 L1000 110 L1100 135 L1200 125 L1300 150 L1400 130 L1500 155 L1600 145 L1600 300 L0 300 Z"
+          fill="#3a1a0a" opacity=".7"/>
+    <!-- Mid mesas -->
+    <path d="M0 250 L80 240 L120 200 L120 180 L200 175 L200 200 L280 210 L360 195 L360 170 L460 165 L460 195 L560 200 L640 185 L640 160 L760 160 L760 195 L860 200 L960 180 L1040 185 L1040 160 L1140 160 L1140 195 L1240 210 L1340 200 L1420 195 L1420 175 L1520 175 L1520 210 L1600 220 L1600 300 L0 300 Z"
+          fill="#1f0c05"/>
+    <!-- Near foreground -->
+    <path d="M0 300 L0 280 L200 270 L400 285 L600 275 L800 290 L1000 280 L1200 285 L1400 275 L1600 285 L1600 300 Z"
+          fill="#0e0805"/>
+  </svg>
+
+  <!-- Cactus saguaro left (inspired by img 9, 10) -->
+  <svg class="hero-cactus left" viewBox="0 0 80 220" xmlns="http://www.w3.org/2000/svg">
+    <g fill="#0e0805" stroke="#2a1208" stroke-width="1">
+      <!-- main trunk -->
+      <path d="M35 220 L35 80 Q35 60 30 55 Q25 50 25 40 L25 25 Q25 18 30 18 Q35 18 35 25 L35 50 Q40 50 40 55 L40 80 Q45 50 50 45 Q58 40 58 30 L58 15 Q58 8 53 8 Q48 8 48 15 L48 28 Q44 32 40 32 L40 75"/>
+      <rect x="32" y="220" width="6" height="2"/>
+    </g>
+    <!-- ribs -->
+    <g stroke="#2a1208" stroke-width=".5" fill="none" opacity=".6">
+      <line x1="32" y1="60" x2="32" y2="200"/>
+      <line x1="38" y1="60" x2="38" y2="200"/>
+    </g>
+  </svg>
+
+  <svg class="hero-cactus right" viewBox="0 0 80 220" xmlns="http://www.w3.org/2000/svg">
+    <g fill="#0e0805" stroke="#2a1208" stroke-width="1">
+      <path d="M40 220 L40 100 Q40 85 36 80 Q30 75 30 65 L30 50 Q30 43 35 43 Q40 43 40 50 L40 75 Q44 78 48 78 L48 95 M40 90 Q40 75 45 70 Q52 65 52 55 L52 38 Q52 31 47 31 Q42 31 42 38 L42 50 Q39 53 36 53 L36 80"/>
+    </g>
+    <g stroke="#2a1208" stroke-width=".5" fill="none" opacity=".6">
+      <line x1="37" y1="90" x2="37" y2="210"/>
+      <line x1="43" y1="90" x2="43" y2="210"/>
+    </g>
+  </svg>
+
+  <!-- Truck silhouette (inspired by img 1, 9, 10) - facing front -->
+  <svg class="hero-truck" viewBox="0 0 800 400" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="truckGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#1a0a04"/>
+        <stop offset="100%" stop-color="#0a0402"/>
+      </linearGradient>
+      <radialGradient id="headlightGrad" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#fff4d0" stop-opacity=".9"/>
+        <stop offset="40%" stop-color="#ffcd6a" stop-opacity=".5"/>
+        <stop offset="100%" stop-color="#ffcd6a" stop-opacity="0"/>
+      </radialGradient>
+    </defs>
+
+    <!-- Ground shadow -->
+    <ellipse cx="400" cy="380" rx="320" ry="15" fill="#000" opacity=".6"/>
+
+    <!-- Cabin top / roof -->
+    <path d="M220 140 L580 140 L600 180 L200 180 Z" fill="url(#truckGrad)"/>
+
+    <!-- Windshield (with reflection) -->
+    <path d="M240 145 L560 145 L575 195 L225 195 Z" fill="#3a1a0a" opacity=".8"/>
+    <path d="M240 145 L560 145 L300 175 L260 175 Z" fill="#5a2818" opacity=".5"/>
+
+    <!-- Main body -->
+    <rect x="160" y="195" width="480" height="140" fill="url(#truckGrad)"/>
+
+    <!-- Grille -->
+    <rect x="280" y="220" width="240" height="80" fill="#0a0402" stroke="#3a1a0a" stroke-width="2"/>
+    <line x1="280" y1="240" x2="520" y2="240" stroke="#3a1a0a" stroke-width="1"/>
+    <line x1="280" y1="260" x2="520" y2="260" stroke="#3a1a0a" stroke-width="1"/>
+    <line x1="280" y1="280" x2="520" y2="280" stroke="#3a1a0a" stroke-width="1"/>
+
+    <!-- F-250 badge area -->
+    <rect x="370" y="245" width="60" height="20" fill="#1a0a04" stroke="#5a2818" stroke-width="1"/>
+    <text x="400" y="259" text-anchor="middle" font-family="Bebas Neue,sans-serif" font-size="14" fill="#8b3214" letter-spacing="2">F-250</text>
+
+    <!-- Headlights -->
+    <ellipse cx="220" cy="240" rx="40" ry="22" fill="#1a0a04" stroke="#3a1a0a" stroke-width="1.5"/>
+    <ellipse cx="220" cy="240" rx="32" ry="16" fill="url(#headlightGrad)"/>
+    <ellipse cx="220" cy="240" rx="12" ry="8" fill="#fff4d0" opacity=".8"/>
+
+    <ellipse cx="580" cy="240" rx="40" ry="22" fill="#1a0a04" stroke="#3a1a0a" stroke-width="1.5"/>
+    <ellipse cx="580" cy="240" rx="32" ry="16" fill="url(#headlightGrad)"/>
+    <ellipse cx="580" cy="240" rx="12" ry="8" fill="#fff4d0" opacity=".8"/>
+
+    <!-- Bumper -->
+    <rect x="170" y="300" width="460" height="35" fill="#0a0402" stroke="#2a1208" stroke-width="1"/>
+    <rect x="370" y="310" width="60" height="18" fill="#1a0a04" stroke="#3a1a0a"/>
+
+    <!-- Wheels (front view, partially visible) -->
+    <ellipse cx="200" cy="340" rx="45" ry="35" fill="#0a0402"/>
+    <ellipse cx="200" cy="340" rx="28" ry="22" fill="#1a0a04"/>
+    <circle cx="200" cy="340" r="6" fill="#3a1a0a"/>
+
+    <ellipse cx="600" cy="340" rx="45" ry="35" fill="#0a0402"/>
+    <ellipse cx="600" cy="340" rx="28" ry="22" fill="#1a0a04"/>
+    <circle cx="600" cy="340" r="6" fill="#3a1a0a"/>
+
+    <!-- Side panels -->
+    <line x1="160" y1="195" x2="160" y2="335" stroke="#2a1208" stroke-width="1"/>
+    <line x1="640" y1="195" x2="640" y2="335" stroke="#2a1208" stroke-width="1"/>
+  </svg>
+
+  <div class="hero-content">
+    <div class="kicker"><span>Ficción · Cuento Breve</span></div>
+
+    <h1 class="hero-title">
+      <span class="line">Un coyote</span>
+      <span class="line">que sonríe</span>
+      <span class="line">es el</span>
+      <span class="line">diablo</span>
+    </h1>
+
+    <div class="hero-meta">
+      <span class="author">César Gaytán</span>
+      <span class="divider"></span>
+      <span class="author">Saltillo · MMXXVI</span>
+    </div>
+  </div>
+
+  <div class="scroll-cue">Desliza para leer</div>
+</section>
+
+<!-- ═══════════════════ STORY ═══════════════════ -->
+<main class="story">
+
+  <!-- ────────── ACT I ────────── -->
+  <div class="act-marker reveal">
+    <div class="act-num">I</div>
+    <span class="act-title">el hallazgo</span>
+    <span class="act-quote">— dunas · carretera · mediodía —</span>
+  </div>
+
+  <!-- SCENE 1: Hombre caminando en el desierto (inspired by img 7, 8) -->
+  <div class="scene reveal" data-scene>
+    <svg class="scene-svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="sky1" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#e8d4b0"/>
+          <stop offset="60%" stop-color="#e8a070"/>
+          <stop offset="100%" stop-color="#c45028"/>
+        </linearGradient>
+        <linearGradient id="dune1" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#d48848"/>
+          <stop offset="100%" stop-color="#8b3814"/>
+        </linearGradient>
+        <linearGradient id="dune2" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#b86430"/>
+          <stop offset="100%" stop-color="#5a1a08"/>
+        </linearGradient>
+        <radialGradient id="sun1">
+          <stop offset="0%" stop-color="#ff5028"/>
+          <stop offset="80%" stop-color="#c43818"/>
+          <stop offset="100%" stop-color="#8b1810"/>
+        </radialGradient>
+        <filter id="grain1">
+          <feTurbulence baseFrequency=".9" numOctaves="2"/>
+          <feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .3 0"/>
+          <feComposite in2="SourceGraphic" operator="in"/>
+        </filter>
+      </defs>
+
+      <!-- Sky -->
+      <rect width="1600" height="1000" fill="url(#sky1)"/>
+
+      <!-- Big red sun (img 7 reference) -->
+      <circle class="anim-fade" cx="800" cy="320" r="200" fill="url(#sun1)" style="transition-delay:.2s"/>
+      <circle class="anim-fade" cx="800" cy="320" r="240" fill="#ff5028" opacity=".2" style="transition-delay:.4s"/>
+
+      <!-- Dunes layered -->
+      <path class="anim-rise" d="M0 700 Q400 620 800 680 T1600 660 L1600 1000 L0 1000 Z" fill="url(#dune1)" style="transition-delay:.6s"/>
+      <path class="anim-rise" d="M0 780 Q300 720 700 760 Q1100 800 1600 740 L1600 1000 L0 1000 Z" fill="url(#dune2)" style="transition-delay:.8s"/>
+      <path class="anim-rise" d="M0 870 Q500 820 1000 860 T1600 840 L1600 1000 L0 1000 Z" fill="#3a1208" style="transition-delay:1s"/>
+
+      <!-- Texture lines on dunes -->
+      <g stroke="#8b3814" stroke-width="1" fill="none" opacity=".3">
+        <path d="M0 720 Q400 660 800 700 T1600 690"/>
+        <path d="M0 740 Q400 680 800 720 T1600 710"/>
+        <path d="M0 790 Q500 740 1000 770 T1600 760"/>
+        <path d="M0 810 Q500 760 1000 790 T1600 780"/>
+      </g>
+
+      <!-- Lone figure (Elmer) - small silhouette -->
+      <g class="anim-rise" style="transition-delay:1.4s" transform="translate(740 750)">
+        <!-- limping figure -->
+        <ellipse cx="0" cy="55" rx="22" ry="8" fill="#0a0402" opacity=".4"/>
+        <path d="M-4 0 L-4 25 L-12 45 L-10 55 L-3 55 L-3 30 L3 30 L3 55 L10 55 L8 45 L4 25 L4 0 Z" fill="#0e0805"/>
+        <circle cx="0" cy="-6" r="6" fill="#0e0805"/>
+      </g>
+
+      <!-- Grain texture overlay -->
+      <rect width="1600" height="1000" fill="url(#sky1)" filter="url(#grain1)" opacity=".15"/>
+    </svg>
+    <div class="scene-caption">Lo encontró caminando solo entre las dunas y la carretera.</div>
+  </div>
+
+  <article class="passage reveal">
+    <p>Lo encontró caminando solo entre las dunas y la carretera. Así deben verse los milagros perdidos, dijo, maltratados, jodidos y cojos. Y es que venía chuequeando de la pierna izquierda.</p>
+
+    <p>Estacionó la troca junto a él, se quitó los Ray-Ban, le dijo que se llamaba <span class="heavy">Víctor</span>, que iba pal norte y le extendió una sonrisa.</p>
+
+    <p class="dialog">—Súbase, compare, que así como anda se lo va a llevar la chingada —gritó por la ventanilla.</p>
+
+    <p>Se estiró hasta el otro lado de la cabina para abrirle la puerta. De pie, el moreno bajó la cabeza y lo vio en silencio. Después echó la mirada al piso y levantó las manos.</p>
+
+    <p class="dialog">—¿Qué pasó, compare? Ni que lo estuviera asaltando. Yo sé que no me cree ni madres, pero si no se viene conmigo, igual se va a morir acá solo. Échele, no le voy a cobrar.</p>
+
+    <p>Alzó la vista al sol en mediodía. Apretó los labios hinchados. Se tocó el pantalón manchado de sangre. Asintió varias veces con la cabeza. Dio un brinco torpe para llegar al asiento. Se quedó lo más en la orilla que pudo sin soltar la manija con la mano derecha.</p>
+  </article>
+
+  <div class="pullquote reveal">
+    Así deben verse los milagros perdidos: maltratados, jodidos y cojos.
+  </div>
+
+  <!-- ────────── ACT II ────────── -->
+  <div class="act-marker reveal">
+    <div class="act-num">II</div>
+    <span class="act-title">la ruta</span>
+    <span class="act-quote">— Ray-Ban · acordeón · cerveza tibia —</span>
+  </div>
+
+  <!-- SCENE 2: Gasolinera abandonada / carretera (inspired by img 4) -->
+  <div class="scene reveal" data-scene>
+    <svg class="scene-svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="sky2" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#9ac4d4"/>
+          <stop offset="60%" stop-color="#e8c89a"/>
+          <stop offset="100%" stop-color="#c89878"/>
+        </linearGradient>
+        <linearGradient id="ground2" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#c48848"/>
+          <stop offset="100%" stop-color="#8b4818"/>
+        </linearGradient>
+      </defs>
+
+      <!-- Sky -->
+      <rect width="1600" height="1000" fill="url(#sky2)"/>
+
+      <!-- Distant mesas -->
+      <path class="anim-fade" d="M0 600 L100 590 L200 560 L320 580 L450 540 L580 570 L720 545 L850 565 L1000 540 L1180 565 L1340 555 L1500 575 L1600 565 L1600 700 L0 700 Z"
+            fill="#9a5028" opacity=".5" style="transition-delay:.2s"/>
+
+      <!-- Ground -->
+      <rect class="anim-rise" y="650" width="1600" height="350" fill="url(#ground2)" style="transition-delay:.4s"/>
+
+      <!-- Road -->
+      <path class="anim-rise" d="M-100 1000 L700 700 L900 700 L1700 1000 Z" fill="#3a2018" opacity=".8" style="transition-delay:.6s"/>
+      <!-- Road dashes -->
+      <g class="anim-fade" style="transition-delay:1s">
+        <path d="M800 720 L795 760 L805 760 L800 720" fill="#e8c060"/>
+        <path d="M800 800 L790 850 L810 850 L800 800" fill="#e8c060"/>
+        <path d="M800 900 L780 970 L820 970 L800 900" fill="#e8c060"/>
+      </g>
+
+      <!-- Gas station structure (inspired by img 4) -->
+      <g class="anim-rise" style="transition-delay:.8s">
+        <!-- main building -->
+        <rect x="350" y="540" width="280" height="120" fill="#5a7868" stroke="#2a3828" stroke-width="2"/>
+        <rect x="380" y="570" width="80" height="80" fill="#3a4838" stroke="#1a2018"/>
+        <rect x="500" y="570" width="100" height="80" fill="#3a4838" stroke="#1a2018"/>
+        <!-- roof -->
+        <rect x="340" y="530" width="300" height="15" fill="#3a4838"/>
+
+        <!-- Tall vintage sign -->
+        <line x1="280" y1="660" x2="280" y2="430" stroke="#2a1810" stroke-width="6"/>
+        <polygon points="220,430 340,430 360,330 200,330" fill="#e8d8a0" stroke="#3a2818" stroke-width="3"/>
+        <text x="280" y="375" text-anchor="middle" font-family="Bebas Neue,sans-serif" font-size="40" fill="#c44818" letter-spacing="2">MOTEL</text>
+        <text x="280" y="408" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11" fill="#8b3814" letter-spacing="3">EL COYOTE</text>
+
+        <!-- Price sign -->
+        <rect x="660" y="450" width="180" height="60" fill="#5a7868" stroke="#1a2018" stroke-width="2"/>
+        <line x1="750" y1="510" x2="750" y2="660" stroke="#2a1810" stroke-width="4"/>
+        <text x="750" y="490" text-anchor="middle" font-family="Bebas Neue,sans-serif" font-size="36" fill="#c44818" letter-spacing="4">07.00</text>
+
+        <!-- Gas pumps (rounded) -->
+        <rect x="700" y="610" width="20" height="50" fill="#3a4838" rx="4"/>
+        <rect x="730" y="610" width="20" height="50" fill="#3a4838" rx="4"/>
+
+        <!-- Power lines -->
+        <line x1="0" y1="380" x2="280" y2="430" stroke="#2a1810" stroke-width="1"/>
+        <line x1="280" y1="430" x2="750" y2="510" stroke="#2a1810" stroke-width="1"/>
+        <line x1="750" y1="510" x2="1600" y2="500" stroke="#2a1810" stroke-width="1"/>
+      </g>
+
+      <!-- Foreground bushes -->
+      <g class="anim-fade" fill="#8b6020" opacity=".7" style="transition-delay:1.2s">
+        <ellipse cx="100" cy="840" rx="80" ry="25"/>
+        <ellipse cx="1450" cy="820" rx="90" ry="28"/>
+        <ellipse cx="1200" cy="880" rx="70" ry="20"/>
+      </g>
+    </svg>
+    <div class="scene-caption">A una hora más o menos queda Ciénegas.</div>
+  </div>
+
+  <article class="passage reveal">
+    <p>Víctor puso en marcha la troca y encendió la radio. El acordeón de Alfredo Olivas sonó por la bocina del conductor y aceleró. La aguja del velocímetro no se movió de cero.</p>
+
+    <p class="dialog">—Pasa que está roto. Si ya anda toda traqueteada, la verdá —explicó a su acompañante y señaló con el dedo índice—. Yendo eso de sesenta, sesenta y cinco, empieza toda la carrocería a vibrar. Pero está fuerte todavía la condenada. Es una guerrera, la canija.</p>
+
+    <p>El cuentakilómetros rebasaba los 100 mil. Víctor lo notó y dijo:</p>
+
+    <p class="dialog">—A una hora más o menos queda Ciénegas. Me desvío pasando ¿Ahí está bien que lo deje, oiga?</p>
+
+    <p>El pasajero miró de reojo al conductor. Con un movimiento rápido de la cabeza dijo que sí.</p>
+
+    <p class="dialog">—Ahí cerquitita hay una estación de trenes. Es lo que busca, ¿no? —preguntó.</p>
+
+    <p>Luego se limpió el sudor de la frente con la manga de la camisa a cuadros. El acompañante movió los labios, pero el ruidoso motor de la F-250 no dejó escuchar su respuesta.</p>
+
+    <p class="dialog">—Si no le sirve nomás dígame. Sepa que no hay bronca. Total, igual si nos arreglamos, hasta yo lo pudo pasar al otro lado, ¿cómo ve?</p>
+
+    <p>El extraño repitió sí con un movimiento más pronunciado.</p>
+  </article>
+
+  <article class="passage reveal">
+    <p>Minutos después, Víctor bajó el volumen de la música y se agachó de pronto, estorbado por su panza. Metió la mano bajo el asiento y se quejó con la garganta. El hombre que recién subió a la Ford se echó contra el forro de cuero rasgado de la puerta y se giró con los ojos abiertos. Luego de varios tirones, Víctor sacó una hielera pequeña y le extendió una lata.</p>
+
+    <p class="dialog">—Chínguese una pa no arrequintar el calor y entrar en confianza.</p>
+
+    <p>Sin dejar de apretar su pierna herida, el pasajero soltó la manija de la puerta, se rascó la nuca y aceptó la cerveza. El primer trago fue corto. En el segundo le dio fondo.</p>
+
+    <p class="dialog">—Mucha' gracia', señor, Dio' lo bendiga tanto —pronunció con un tono cantadito.</p>
+
+    <p class="dialog">—De qué, compare, es bueno saber que sí hablas. Ya estaba pensando yo 'no vaiga a ser mudo este cabrón'.</p>
+
+    <p class="dialog">—Todo' lo' que so' como yo tenemo' vo', pero no me lo creería, le digo, no me lo creería lo mal que lo que tenemo' que pasa'. Le digo que no es seguro para nosotro' habla' con cualquiera. Me llamo <span class="heavy">Elmer</span>, señor.</p>
+
+    <p>Víctor abrió también una cerveza y empezó a contarle que todo estaba muy jodido en el norte. Que el desierto era muy pinche porque ni agua, ni comida, ni chamba. Que las viejas no estaban tan chulas, pero cogían sabroso y eran bien putas. Que acá todo mundo quiere matarte pa tumbarte lo poquito que traigas, y por eso uno aprende a cuidarse solo. Elmer soltó un sonido con la garganta. Una risa. Tal vez una queja.</p>
+
+    <p class="dialog">—¿Y esa herida qué, compare? ¡Se ve <span class="tension">bieeeen cabrón</span>! ¿Cómo se la hizo?</p>
+
+    <p>Elmer achicó la boca y lo miró por varios segundos. Soltó su pierna y vio su mano ensangrentada. Intentó cubrir los tatuajes y cicatrices que tenía en el antebrazo con un movimiento discreto, pero aun así se notaban. Se enderezó y vio que del retrovisor colgaba un pequeño rosario de madera. Intentó alcanzarlo; un gritó lo interrumpió.</p>
+
+    <p class="dialog">—¡Al tiro, compa! La sangre no se quita fácil. No me vaya a manchar la cruz del Señor.</p>
+  </article>
+
+  <!-- SCENE 3: Retrovisor con rosario -->
+  <div class="scene reveal" data-scene>
+    <svg class="scene-svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="cabin" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#2a1810"/>
+          <stop offset="100%" stop-color="#0a0402"/>
+        </linearGradient>
+        <linearGradient id="outside" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#e8a050"/>
+          <stop offset="50%" stop-color="#c44818"/>
+          <stop offset="100%" stop-color="#8b1810"/>
+        </linearGradient>
+      </defs>
+
+      <!-- Outside / view through windshield -->
+      <rect width="1600" height="1000" fill="url(#outside)"/>
+
+      <!-- Horizon outside -->
+      <rect class="anim-fade" y="500" width="1600" height="500" fill="#8b3814" style="transition-delay:.2s"/>
+      <path class="anim-fade" d="M0 480 L300 470 L600 460 L900 465 L1200 455 L1600 470 L1600 510 L0 510 Z" fill="#5a1808" style="transition-delay:.3s"/>
+
+      <!-- Road perspective -->
+      <path class="anim-fade" d="M600 1000 L780 480 L820 480 L1000 1000 Z" fill="#2a1010" style="transition-delay:.4s"/>
+      <g class="anim-fade" style="transition-delay:.6s">
+        <path d="M795 600 L805 600 L807 640 L793 640 Z" fill="#e8c060"/>
+        <path d="M790 700 L810 700 L815 760 L785 760 Z" fill="#e8c060"/>
+        <path d="M780 820 L820 820 L830 920 L770 920 Z" fill="#e8c060"/>
+      </g>
+
+      <!-- Dashboard frame / cabin (we see through it) -->
+      <path d="M0 0 L1600 0 L1600 300 Q800 380 0 300 Z" fill="url(#cabin)"/>
+      <path d="M0 1000 L1600 1000 L1600 700 Q800 660 0 700 Z" fill="url(#cabin)"/>
+      <path d="M0 0 L0 1000 L200 1000 Q280 500 200 0 Z" fill="url(#cabin)"/>
+      <path d="M1600 0 L1600 1000 L1400 1000 Q1320 500 1400 0 Z" fill="url(#cabin)"/>
+
+      <!-- Rearview mirror with rosary -->
+      <g class="anim-rise" style="transition-delay:.8s" transform="translate(800 280)">
+        <!-- mirror -->
+        <rect x="-80" y="-30" width="160" height="50" rx="8" fill="#1a0a04" stroke="#3a1a0a" stroke-width="2"/>
+        <rect x="-72" y="-22" width="144" height="34" rx="4" fill="#3a2a1a"/>
+        <!-- mount -->
+        <rect x="-8" y="-50" width="16" height="20" fill="#1a0a04"/>
+
+        <!-- Rosary chain -->
+        <g stroke="#d4a020" stroke-width="2" fill="none" opacity=".9">
+          <circle cx="0" cy="40" r="3" fill="#d4a020"/>
+          <circle cx="-12" cy="60" r="2.5" fill="#d4a020"/>
+          <circle cx="-20" cy="85" r="2.5" fill="#d4a020"/>
+          <circle cx="-25" cy="115" r="2.5" fill="#d4a020"/>
+          <circle cx="-22" cy="145" r="2.5" fill="#d4a020"/>
+          <circle cx="-15" cy="170" r="2.5" fill="#d4a020"/>
+          <circle cx="0" cy="180" r="3" fill="#d4a020"/>
+          <circle cx="15" cy="170" r="2.5" fill="#d4a020"/>
+          <circle cx="22" cy="145" r="2.5" fill="#d4a020"/>
+          <circle cx="25" cy="115" r="2.5" fill="#d4a020"/>
+          <circle cx="20" cy="85" r="2.5" fill="#d4a020"/>
+          <circle cx="12" cy="60" r="2.5" fill="#d4a020"/>
+          <path d="M0 40 Q-12 60 -20 85 Q-25 115 -22 145 Q-15 170 0 180 Q15 170 22 145 Q25 115 20 85 Q12 60 0 40"/>
+          <line x1="0" y1="180" x2="0" y2="210"/>
+          <circle cx="0" cy="216" r="3" fill="#d4a020"/>
+          <line x1="0" y1="222" x2="0" y2="260"/>
+          <line x1="-12" y1="245" x2="12" y2="245"/>
+        </g>
+      </g>
+
+      <!-- Steering wheel hint at bottom -->
+      <g class="anim-fade" style="transition-delay:1s" transform="translate(400 900)">
+        <ellipse cx="0" cy="0" rx="180" ry="40" fill="none" stroke="#1a0a04" stroke-width="8"/>
+        <ellipse cx="0" cy="0" rx="170" ry="35" fill="none" stroke="#3a1a0a" stroke-width="2"/>
+      </g>
+    </svg>
+    <div class="scene-caption">No me vaya a manchar la cruz del Señor.</div>
+  </div>
+
+  <!-- ────────── ACT III ────────── -->
+  <div class="act-marker reveal">
+    <div class="act-num">III</div>
+    <span class="act-title">la sospecha</span>
+    <span class="act-quote">— palas · serrucho · bolsas negras —</span>
+  </div>
+
+  <article class="passage reveal">
+    <p>Se limpió sobre su camisa. Echó la vista a un lado sobre el paisaje de tierra seca y matorrales espinosos. Un sonido metálico lo distrajo. Venía de atrás, de la caja. Miró sobre su hombro. Vio un par de palas, un serrucho, bolsas negras de plástico y un tambo de acero.</p>
+
+    <p class="dialog">—La mirada al frente —jaló la voz de Víctor—. Usté viene de copiloto. No se me distraiga. Y no me respondió la pregunta que le hice. ¿Cómo se hizo esa herida? Parece un plomazo.</p>
+
+    <p>Elmer tomó otra lata y la bebió en silencio. Afuera el desierto llano se acabó al asomarse una fila de cerros. Cuarenta minutos después, el celular de Víctor sonó al pasar el entronque hacía Boquillas. Subió el volumen de la radio y contestó:</p>
+
+    <p class="dialog">—Sí, dígame. Ajá. Ajá. Yo me lo chingo, pues. Ahorita se lo llevo. No se apure, patrón, estamos aquí cerquita.</p>
+
+    <p>Colgó. Frenó de golpe. Puso los seguros automáticos y sacó una pistola de su chaleco. Elmer jaló varias veces la manija. La llenó de sangre. <span class="tension">No abrió.</span></p>
+
+    <p class="dialog">—No es nada personal, compare. Es mi jale. No tengo de otra —soltó Víctor.</p>
+  </article>
+
+  <!-- SCENE 4: Duotone red Víctor (inspired by img 3) -->
+  <div class="scene reveal duotone-scene" data-scene>
+    <svg class="scene-svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="redBG" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#1a0a04"/>
+          <stop offset="40%" stop-color="#3a0a04"/>
+          <stop offset="100%" stop-color="#0e0805"/>
+        </linearGradient>
+      </defs>
+
+      <!-- Dark background -->
+      <rect width="1600" height="1000" fill="url(#redBG)"/>
+
+      <!-- Architectural lines (img 3 reference: city sketch behind) -->
+      <g class="anim-fade" stroke="#bone-dim" stroke-width=".5" fill="none" opacity=".15" style="transition-delay:.2s">
+        <rect x="100" y="200" width="180" height="600"/>
+        <rect x="120" y="220" width="40" height="50"/>
+        <rect x="180" y="220" width="40" height="50"/>
+        <rect x="120" y="290" width="40" height="50"/>
+        <rect x="180" y="290" width="40" height="50"/>
+        <rect x="120" y="360" width="40" height="50"/>
+        <rect x="180" y="360" width="40" height="50"/>
+        <rect x="120" y="430" width="40" height="50"/>
+        <rect x="180" y="430" width="40" height="50"/>
+
+        <rect x="1300" y="100" width="220" height="700"/>
+        <rect x="1320" y="120" width="50" height="60"/>
+        <rect x="1400" y="120" width="50" height="60"/>
+        <rect x="1320" y="200" width="50" height="60"/>
+        <rect x="1400" y="200" width="50" height="60"/>
+        <rect x="1320" y="280" width="50" height="60"/>
+        <rect x="1400" y="280" width="50" height="60"/>
+
+        <!-- grid pattern -->
+        <line x1="0" y1="50" x2="1600" y2="50"/>
+        <line x1="0" y1="100" x2="1600" y2="100"/>
+        <line x1="50" y1="0" x2="50" y2="1000"/>
+        <line x1="100" y1="0" x2="100" y2="1000"/>
+      </g>
+
+      <!-- Víctor figure - red duotone (inspired by img 3) -->
+      <g class="anim-rise" style="transition-delay:.4s" transform="translate(800 500)">
+        <!-- Body shape: shirt -->
+        <path d="M-180 -50 L-180 350 L180 350 L180 -50 Q160 -100 100 -120 L-100 -120 Q-160 -100 -180 -50 Z" fill="#d62820"/>
+
+        <!-- Shadow on shirt -->
+        <path d="M-180 -50 L-150 0 L-150 350 L-180 350 Z" fill="#8b1810" opacity=".7"/>
+        <path d="M180 -50 L150 0 L150 350 L180 350 Z" fill="#5a1208" opacity=".5"/>
+
+        <!-- belt -->
+        <rect x="-180" y="250" width="360" height="25" fill="#1a0a04"/>
+        <rect x="-10" y="252" width="40" height="21" fill="#ede2c8"/>
+
+        <!-- Pants below -->
+        <rect x="-150" y="350" width="300" height="150" fill="#1a0a04"/>
+
+        <!-- Neck -->
+        <rect x="-30" y="-160" width="60" height="40" fill="#d62820"/>
+
+        <!-- Head/face shape -->
+        <ellipse cx="0" cy="-220" rx="65" ry="80" fill="#d62820"/>
+        <!-- jaw shadow -->
+        <path d="M-65 -200 Q0 -150 65 -200 L65 -160 Q0 -130 -65 -160 Z" fill="#8b1810" opacity=".7"/>
+
+        <!-- Hair -->
+        <path d="M-65 -260 Q-30 -310 30 -310 Q70 -300 65 -260 Q60 -240 0 -240 Q-60 -240 -65 -260" fill="#0e0805"/>
+
+        <!-- Sunglasses (Ray-Ban!) - aviators -->
+        <g>
+          <path d="M-55 -235 L-15 -235 L-10 -210 Q-30 -200 -50 -210 Z" fill="#9adde8" stroke="#0e0805" stroke-width="2"/>
+          <path d="M55 -235 L15 -235 L10 -210 Q30 -200 50 -210 Z" fill="#9adde8" stroke="#0e0805" stroke-width="2"/>
+          <line x1="-15" y1="-232" x2="15" y2="-232" stroke="#0e0805" stroke-width="2"/>
+          <!-- reflection -->
+          <path d="M-50 -230 L-25 -230 L-30 -218 L-48 -222 Z" fill="#ede2c8" opacity=".6"/>
+          <path d="M20 -230 L45 -230 L40 -218 L22 -222 Z" fill="#ede2c8" opacity=".6"/>
+        </g>
+
+        <!-- Mustache -->
+        <path d="M-25 -175 Q-10 -168 0 -170 Q10 -168 25 -175 L20 -168 Q10 -162 0 -162 Q-10 -162 -20 -168 Z" fill="#0e0805"/>
+
+        <!-- Cigarette in hand position -->
+        <g transform="translate(-100 -180) rotate(-15)">
+          <!-- arm -->
+          <path d="M0 0 Q-20 40 -10 100 L20 100 Q30 50 30 0 Z" fill="#d62820"/>
+          <!-- hand -->
+          <ellipse cx="-5" cy="-15" rx="22" ry="18" fill="#d62820"/>
+          <!-- cigarette -->
+          <rect x="-15" y="-30" width="35" height="3" fill="#ede2c8" stroke="#0e0805" stroke-width=".5"/>
+          <rect x="-15" y="-30" width="6" height="3" fill="#c44818"/>
+          <!-- smoke -->
+          <path class="anim-fade" d="M20 -30 Q25 -50 18 -70 Q12 -90 25 -110 Q35 -130 22 -150"
+                stroke="#ede2c8" stroke-width="2" fill="none" opacity=".5" style="transition-delay:1.5s"/>
+        </g>
+      </g>
+
+      <!-- Vertical text on right (img 3 style) -->
+      <text x="1540" y="500" font-family="JetBrains Mono,monospace" font-size="14"
+            fill="#ede2c8" opacity=".3" letter-spacing="6"
+            transform="rotate(90 1540 500)">UN COYOTE QUE SONRÍE ES EL DIABLO</text>
+    </svg>
+    <div class="scene-caption">No es nada personal, compare. Es mi jale.</div>
+  </div>
+
+  <article class="passage reveal">
+    <p>Le apuntó a la cabeza. Acarició el gatillo despacio y le pegó el arma en la sien. Le esculcó la camisa; nada. Las bolsas del pantalón; una identificación y un pedazo de papel con un teléfono.</p>
+
+    <p class="dialog">—¿De quién es? —dijo Víctor al agitar el papel—. ¿Quién te le dio?</p>
+
+    <p class="dialog">—Yo no…</p>
+
+    <p class="dialog">—¡No te pases de vivo! ¿A quién le ibas a hablar?</p>
+
+    <p class="dialog">—Me lo diero' cuando pasé po' Tenosique antes de subirme a la Bestia. Le habla uno ahí y le dice que lo ayude a pasa' la frontera y tiene uno que paga' bastante pisto, le digo. Así me dijero', le digo, pero yo no lo conozco a la persona.</p>
+
+    <p>Con la mirada, el conductor señaló los zapatos. Elmer se los quito. Calcetines también, lo apuró. Nada oculto.</p>
+
+    <p class="dialog">—Ahora bájate los calzones —los ojos de Elmer temblaron como los de un niño. —¡Que te quites los pinches calzones!</p>
+
+    <p>Sus dedos deslizaron su ropa hasta quedar poco debajo del asiento.</p>
+
+    <p class="dialog">—No traes nada, cabrón. Así no se pinches puede. ¿Tienes familia?</p>
+
+    <p>Elmer se sacudió como si su cuerpo fuera un terremoto. Apretó los puños. Se pasó la lengua sobre los labios.</p>
+
+    <p class="dialog">—Familia, güey, amigos. ¿Alguien que te quiera vivo?</p>
+
+    <p>No respondió. Con un movimiento suave, Víctor lo golpeó con la boca de la pistola sobre la frente.</p>
+
+    <p class="dialog">—Ni modo, cabrón. Te consta que te quise ayudar, pero no te dejastes.</p>
+
+    <p>De reojo, Elmer vio el rosario que colgaba del retrovisor.</p>
+
+    <p class="dialog">—Si me va a matar a mí, se lo pido por Dio' que me conceda una cosa por último. De rodilla se lo pido, mire.</p>
+
+    <p>Víctor echó una carcajada sin dejar de apuntarle y agarró otra cerveza.</p>
+
+    <p class="dialog">—Nomás no vayas a salir con tus cosas.</p>
+
+    <p class="dialog">—Déjeme contale quién soy, señor. Eso pido. Mire: vengo desde Choluteca, un distrito de Apacila…</p>
+
+    <p>Víctor golpeó el volante tres veces con la mano que sostenía la cerveza.</p>
+
+    <p class="dialog">—¡No! ¡No! ¡No! ¡Te advertí que no salieras con tus chingaderas! Mi jefe me acaba de hablar por teléfono. ¿Sabes qué me dijo? Me dijo que en la mañana hubo un pedo en la casa del Shaggy. Y que andan buscando al pinche migrante que armó todo el desmadre y luego se escapó. ¿Y qué crees? El güey se fugó con una herida de bala en la pierna. Y tenía un lunar en la nariz como el tuyo. ¿Te suena, pendejo? <span class="tension">¿Te suena?</span></p>
+  </article>
+
+  <!-- ────────── ACT IV ────────── -->
+  <div class="act-marker reveal">
+    <div class="act-num">IV</div>
+    <span class="act-title">la escena</span>
+    <span class="act-quote">— cinco disparos · una carcajada · tierra —</span>
+  </div>
+
+  <article class="passage reveal">
+    <p>La respiración de Elmer se agitó. Después se echó a llorar. Víctor aventó la cerveza contra el parabrisas y gritó:</p>
+
+    <p class="dialog">—¿Por qué haces esto? ¿Por qué… se te…</p>
+
+    <p>Dejó de apuntarle. Apretó la boca. Lo miró en silencio por varios segundos.</p>
+
+    <p class="dialog">—Bájate, cabrón. Órale, bájate a la chingada —su voz cambió a un tono seco.</p>
+
+    <p>Víctor quitó los seguros. Se bajó casi corriendo. Rodeó la troca por enfrente. Abrió la puerta de Elmer y lo bajó a jalones hasta tirarlo en el asfalto. Apresurado, abrió su chaleco, sacó un sobrecito de plástico, y se metió otro pase de coca con el dedo chiquito. Agitó la cabeza lo más rápido que pudo. Abrió y cerró los ojos varias veces. Dio un largo respiro y se tranquilizó. Estiró la mano hasta la guantera. Sacó una pistola. La revisó rápido. Se rio. La aventó a los pies de Elmer.</p>
+
+    <p class="dialog">—Párate —le ordenó—. ¡Agárrala y párate!</p>
+
+    <p>Se puso de pie con movimientos entrecortados.</p>
+
+    <p class="dialog">—Te voy a dar otro chance, pa que veas que soy buen pelao. El primero que dispa…</p>
+
+    <p>Elmer jaló el gatillo; <span class="tension">tres, cuatro, cinco veces</span>. Víctor se carcajeó. Se dobló de la risa y se agarró la panza como si se le fuera a caer.</p>
+
+    <p class="dialog">—No, pos con razón hiciste todo ese desmadre. Sí tienes huevos, compa, pero ni modo. Es mi jale.</p>
+  </article>
+
+  <!-- SCENE 5: Disparos / impactos rojos sobre negro -->
+  <div class="scene reveal" data-scene id="bullet-scene">
+    <svg class="scene-svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <radialGradient id="bulletG">
+          <stop offset="0%" stop-color="#0e0805"/>
+          <stop offset="50%" stop-color="#3a0a04"/>
+          <stop offset="80%" stop-color="#8b1810"/>
+          <stop offset="100%" stop-color="#d62820" stop-opacity="0"/>
+        </radialGradient>
+        <radialGradient id="splash">
+          <stop offset="0%" stop-color="#d62820"/>
+          <stop offset="100%" stop-color="#d62820" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+
+      <!-- Base: dark red -->
+      <rect width="1600" height="1000" fill="#1a0604"/>
+      <rect width="1600" height="1000" fill="url(#splash)" opacity=".4"/>
+
+      <!-- Static white-ish noise pattern as backdrop texture -->
+      <g opacity=".05" fill="#ede2c8">
+        <circle cx="100" cy="200" r="1"/>
+        <circle cx="300" cy="400" r="1.5"/>
+        <circle cx="500" cy="150" r="1"/>
+        <circle cx="800" cy="500" r="1"/>
+        <circle cx="1100" cy="300" r="1.2"/>
+        <circle cx="1400" cy="700" r="1"/>
+        <circle cx="200" cy="800" r="1.5"/>
+        <circle cx="700" cy="900" r="1"/>
+      </g>
+
+      <!-- Bullet holes that animate in -->
+      <g id="bullet-group">
+        <g class="bullet anim-fade" style="transition-delay:.2s" transform="translate(380 380)">
+          <circle r="40" fill="url(#bulletG)"/>
+          <circle r="14" fill="#0e0805"/>
+          <g stroke="#ede2c8" stroke-width="1" opacity=".4">
+            <line x1="-50" y1="-10" x2="-25" y2="-5"/>
+            <line x1="55" y1="15" x2="30" y2="8"/>
+            <line x1="0" y1="-55" x2="0" y2="-30"/>
+            <line x1="-30" y1="-40" x2="-20" y2="-25"/>
+          </g>
+        </g>
+
+        <g class="bullet anim-fade" style="transition-delay:.5s" transform="translate(720 280)">
+          <circle r="55" fill="url(#bulletG)"/>
+          <circle r="18" fill="#0e0805"/>
+          <g stroke="#ede2c8" stroke-width="1" opacity=".4">
+            <line x1="-70" y1="20" x2="-40" y2="10"/>
+            <line x1="65" y1="-30" x2="35" y2="-15"/>
+            <line x1="-20" y1="-70" x2="-15" y2="-40"/>
+            <line x1="40" y1="60" x2="25" y2="35"/>
+          </g>
+        </g>
+
+        <g class="bullet anim-fade" style="transition-delay:.8s" transform="translate(1050 480)">
+          <circle r="48" fill="url(#bulletG)"/>
+          <circle r="15" fill="#0e0805"/>
+          <g stroke="#ede2c8" stroke-width="1" opacity=".4">
+            <line x1="-55" y1="-25" x2="-30" y2="-15"/>
+            <line x1="60" y1="20" x2="35" y2="10"/>
+            <line x1="10" y1="-60" x2="5" y2="-35"/>
+          </g>
+        </g>
+
+        <g class="bullet anim-fade" style="transition-delay:1.1s" transform="translate(460 680)">
+          <circle r="42" fill="url(#bulletG)"/>
+          <circle r="13" fill="#0e0805"/>
+          <g stroke="#ede2c8" stroke-width="1" opacity=".4">
+            <line x1="-50" y1="10" x2="-25" y2="5"/>
+            <line x1="45" y1="-25" x2="25" y2="-12"/>
+          </g>
+        </g>
+
+        <g class="bullet anim-fade" style="transition-delay:1.4s" transform="translate(1180 740)">
+          <circle r="50" fill="url(#bulletG)"/>
+          <circle r="17" fill="#0e0805"/>
+          <g stroke="#ede2c8" stroke-width="1" opacity=".4">
+            <line x1="-60" y1="-15" x2="-30" y2="-8"/>
+            <line x1="55" y1="30" x2="30" y2="15"/>
+            <line x1="-15" y1="-65" x2="-10" y2="-35"/>
+          </g>
+        </g>
+      </g>
+
+      <!-- Splatter drops -->
+      <g class="anim-fade" fill="#d62820" opacity=".7" style="transition-delay:1.6s">
+        <circle cx="200" cy="500" r="4"/>
+        <circle cx="280" cy="550" r="2"/>
+        <circle cx="900" cy="600" r="3"/>
+        <circle cx="950" cy="650" r="2"/>
+        <circle cx="1300" cy="400" r="3"/>
+        <ellipse cx="600" cy="800" rx="6" ry="3"/>
+      </g>
+    </svg>
+    <div class="scene-caption">Tres, cuatro, cinco veces. El gatillo. El vacío. La carcajada.</div>
+  </div>
+
+  <article class="passage reveal">
+    <p>Víctor le disparó en el pecho. Se acercó a rematarlo con otros tres plomazos en la cabeza. Le quitó la pistola de las manos. Lo movió con el pie derecho para que el cuerpo quedara de lado. Dejó escurrir la sangre del cadáver por unos minutos. Agarró una de las bolsas que traía atrás de la troca. A la fuerza y jalones, metió el cuerpo lleno de tierra. Echó nudo con un mecate. Se le marcaron las venas de la cara y los brazos con el esfuerzo que hizo para subirlo a la caja.</p>
+
+    <div class="symbol-divider">
+      <span class="line-thin"></span>
+      <span class="glyph">✦</span>
+      <span class="line-thin"></span>
+    </div>
+
+    <p>Regresó a la cabina. Ajustó el retrovisor. Vio el sudor escurrirle desde la frente. Entrecerró los ojos para distinguir qué tenía en el cachete derecho: <span class="heavy">tres manchas rojas</span>. La comisura de sus labios se arqueó hacía arriba. Extendió la mano sobre el tablero, mojó la yema del índice en la cerveza derramada y se limpió la cara. Se revisó en el espejo de nuevo. De reojo vio una sombra en la caja. Sobresaltado, volteó rápido sobre su hombro. Vio solo un pájaro negro dar saltos sobre el cuerpo y respiró más lentos. Volvió la vista al volante. Entrelazó las manos sobre la frente por unos segundos y después se talló los ojos. Se persignó una vez. Bajó el cubre sol con un manotazo. Cerró la puerta de un jalón. Prendió un cigarro, se puso los Ray-Ban y arrancó la troca.</p>
+  </article>
+
+</main>
+
+<!-- ═══════════════════ ENDING ═══════════════════ -->
+<section class="ending">
+
+  <!-- Final scene: troca alejándose hacia el horizonte rojo (inspired by img 10) -->
+  <div class="ending-svg-container">
+    <svg class="scene-svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <radialGradient id="finalSun">
+          <stop offset="0%" stop-color="#ff8030"/>
+          <stop offset="80%" stop-color="#c43818"/>
+          <stop offset="100%" stop-color="#5a1208" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+
+      <!-- Setting sun -->
+      <circle cx="800" cy="400" r="180" fill="url(#finalSun)" opacity=".7"/>
+      <circle cx="800" cy="400" r="100" fill="#e85a20" opacity=".5"/>
+
+      <!-- Distant horizon -->
+      <path d="M0 500 L300 490 L600 480 L900 485 L1200 475 L1600 490 L1600 600 L0 600 Z" fill="#3a1a0a" opacity=".6"/>
+
+      <!-- Road -->
+      <path d="M650 1000 L780 500 L820 500 L950 1000 Z" fill="#1a0a04" opacity=".7"/>
+
+      <!-- Tiny truck driving away -->
+      <g transform="translate(790 510)">
+        <rect x="-12" y="-8" width="24" height="14" fill="#0a0402"/>
+        <rect x="-10" y="-4" width="20" height="6" fill="#3a1a0a"/>
+      </g>
+
+      <!-- Cactus silhouettes -->
+      <g fill="#0e0805" opacity=".5">
+        <path d="M180 800 L180 650 Q180 630 175 625 Q170 620 170 610 L170 595 Q170 588 175 588 Q180 588 180 595 L180 615 Q186 615 186 620 L186 645 Q186 615 191 610 Q198 605 198 595 L198 580 Q198 573 193 573 Q188 573 188 580 L188 595 Q184 598 180 598 L180 640 Z"/>
+        <path d="M1380 820 L1380 690 Q1380 675 1376 670 Q1370 665 1370 655 L1370 640 Q1370 633 1375 633 Q1380 633 1380 640 L1380 660 Q1385 663 1390 663 L1390 685"/>
+      </g>
+    </svg>
+  </div>
+
+  <!-- Smoke particles -->
+  <div class="smoke-particle" style="animation-delay:0s"></div>
+  <div class="smoke-particle" style="left:62%;animation-delay:1.3s"></div>
+  <div class="smoke-particle" style="left:58%;animation-delay:2.6s"></div>
+
+  <div class="ending-content">
+    <div class="ending-quote reveal">
+      Se persignó una vez.<br>
+      Prendió un cigarro.<br>
+      <span class="red">Arrancó la troca.</span>
+    </div>
+
+    <div class="colophon reveal">
+      <span class="author-name">César Gaytán</span>
+      Fin del cuento<br>
+      Saltillo · Coahuila · MMXXVI
+    </div>
+  </div>
+</section>
+
+<script>
+// Scroll progress
+const progress = document.getElementById('progress');
+window.addEventListener('scroll', () => {
+  const h = document.documentElement;
+  const pct = (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100;
+  progress.style.width = pct + '%';
+});
+
+// Reveal on scroll
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('in');
+      // Also animate scene SVGs
+      const svg = e.target.querySelector('.scene-svg');
+      if (svg) svg.classList.add('in');
+    }
+  });
+}, { threshold: 0.15, rootMargin: '0px 0px -100px 0px' });
+
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// Hide scroll cue after first scroll
+let scrolled = false;
+window.addEventListener('scroll', () => {
+  if (!scrolled && window.scrollY > 100) {
+    scrolled = true;
+    const cue = document.querySelector('.scroll-cue');
+    if (cue) cue.style.opacity = '0';
+  }
+});
+</script>
+
+</body>
+</html>
